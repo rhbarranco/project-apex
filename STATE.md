@@ -59,3 +59,11 @@ baseline every future model must clear.
 - Connectors available: Financial Datasets (account balance $0; requests fail until funded, do not
   fund without user approval), Bigdata.com (news/sentiment).
 - Project mirror on user's Mac: `~/Desktop/Project Apex/`.
+
+## Live system (started 2026-11-30)
+- Model portfolio: E001 10-month trend rule on SPY, month-end-close version; S&P 500 index fund vs money market fund. Paper only.
+- Live log (stance, month-end decisions, predictions, scores, weekly briefings): Claude Doc "Project Apex: Live Log", https://claude.ai/artifact/FwhvJDFRCegK8HYmincN8V
+- Scheduled tasks (cloud, auto-approved, push notifications): "Apex daily check" weekdays 4:45pm CT (trig_016xJz8417fak1bsC4RyHu7B); "Apex weekly briefing" Sundays 6:41pm CT (trig_01RHHmsdBZbNPB45zHcTXWyR). Data: Bigdata.com SPY (rp id 672082), VIX GitHub mirror, news via Bigdata.com search.
+- Local tool: scripts/live_signal.py (stdlib only) + data/live/spy_daily.csv; registry/constants.json holds the 57.4% up-month base rate. When the Mac is connected, mirror the doc's month-end decisions and predictions into registry/model_portfolio.jsonl and registry/predictions.jsonl.
+- Data note: Shiller mirror updated 2026-11-30; fundamentals now run to 2026-11 (recent months partly estimates).
+- Sync note: this STATE section was written while the Mac was offline; sync it at the next session.
