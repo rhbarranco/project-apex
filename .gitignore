@@ -1,3 +1,6 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# WRDS-licensed data: academic use only, never commit or share
+data/incoming/wrds/
