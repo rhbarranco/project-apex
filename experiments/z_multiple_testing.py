@@ -14,6 +14,8 @@ TRIALS = {
     "E005a volmanaged cap1.0": "train+validation", "E005b volmanaged cap1.5": "train+validation",
     "E007a analog long/cash": "validation",
     "E008 valuation 100/50 allocation": "all",
+    "E009 live month-end rule": "2000-2026", "E009 tested construction on SPY": "2000-2026",
+    "E010 band 1%": "2000-2026", "E010 band 2% (adopted)": "2000-2026", "E010 half-step": "2000-2026",
 }
 # E006 tests (95 signal-horizon regressions) are controlled separately by BH-FDR and Holm inside E006.
 

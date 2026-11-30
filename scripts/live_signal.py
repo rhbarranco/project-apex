@@ -54,6 +54,26 @@ def is_month_complete(d: date, rows) -> bool:
     return n.month != d.month
 
 
+RULE_V2_EFFECTIVE = date(2026, 12, 31)   # E010: 2% buffer band (state machine)
+BAND = 0.02
+STOCKS = "STOCKS (S&P 500 index fund)"
+SAFE = "SAFE (money market / short-term Treasury fund)"
+
+
+def stance_v2(close, sma, prior):
+    """2% band: leave stocks only below sma*(1-BAND); re-enter only above sma*(1+BAND)."""
+    if prior == STOCKS and close < sma * (1 - BAND):
+        return SAFE
+    if prior == SAFE and close > sma * (1 + BAND):
+        return STOCKS
+    return prior
+
+
+def prior_stance():
+    d = [r for r in ledger.read("model_portfolio") if r.get("type") == "month_end_decision"]
+    return d[-1]["stance_next_month"] if d else None
+
+
 def signal(rows, vix=None):
     me = month_ends(rows)
     last_d, last_c = rows[-1]
@@ -66,13 +86,20 @@ def signal(rows, vix=None):
     prev_c = rows[-2][1]
     rets = [rows[i][1] / rows[i - 1][1] - 1 for i in range(max(1, len(rows) - 21), len(rows))]
     rv21 = (sum(r * r for r in rets) / len(rets)) ** 0.5 * math.sqrt(252)
-    stance = "STOCKS (S&P 500 index fund)" if last_c >= sma10 else "SAFE (money market / short-term Treasury fund)"
+    stance_v1 = STOCKS if last_c >= sma10 else SAFE
+    prior = prior_stance()
+    use_v2 = last_d >= RULE_V2_EFFECTIVE and prior is not None
+    stance = stance_v2(last_c, sma10, prior) if use_v2 else stance_v1
     return {
         "as_of": last_d.isoformat(),
         "spy_close": round(last_c, 2),
         "sma10_month_end": round(sma10, 2),
         "pct_vs_sma10": round((last_c / sma10 - 1) * 100, 2),
         "trend_stance_if_month_ended_now": stance,
+        "rule_version": "v2 (2% band)" if use_v2 else "v1 (no band)",
+        "prior_stance": prior,
+        "v2_exit_level": round(sma10 * (1 - BAND), 2),
+        "v2_reentry_level": round(sma10 * (1 + BAND), 2),
         "is_month_end_session": is_month_complete(last_d, rows),
         "drawdown_from_52w_high_pct": round((last_c / high - 1) * 100, 2),
         "day_change_pct": round((last_c / prev_c - 1) * 100, 2),

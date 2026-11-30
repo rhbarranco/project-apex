@@ -1,4 +1,5 @@
 {
-  "base_rate_up_month": 0.574,
-  "base_rate_note": "Share of up months in the Shiller S&P composite (monthly-average prices), 1871-2026, n=1870. Month-end-close base rate may differ slightly."
+  "base_rate_up_month": 0.607,
+  "base_rate_note": "A7: share of up months in SPY month-end closes 2000-02 to 2026-10 (n=321). Previous value 0.574 (Shiller monthly averages, 1871-2026) applies to the 2026-11-30 forecast.",
+  "base_rate_effective": "2026-12-31"
 }
