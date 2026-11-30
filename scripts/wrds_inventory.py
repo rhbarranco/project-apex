@@ -31,6 +31,17 @@ for lib, tables in WANT.items():
             lines.append(f"[{lib}.{t}] columns: " + ", ".join(d["name"].astype(str)))
         except Exception as e:  # permission or schema issues are reported, not hidden
             lines.append(f"[{lib}.{t}] could not describe: {e}")
+# Table names (metadata only, no data) for libraries relevant to planned studies.
+KEYWORDS = ["crsp", "comp", "ciq", "audit", "board", "fjc", "judic", "tr_", "ibes", "sec",
+            "ff", "spdj", "wrdsapps", "patent", "contrib"]
+lines.append("")
+for lib in libs:
+    if any(k in lib.lower() for k in KEYWORDS):
+        try:
+            tabs = sorted(db.list_tables(library=lib))
+            lines.append(f"<{lib}> {len(tabs)} tables: " + ", ".join(tabs[:200]))
+        except Exception as e:
+            lines.append(f"<{lib}> not accessible: {e}")
 db.close()
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("\n".join(lines) + "\n")
