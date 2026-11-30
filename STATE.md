@@ -29,6 +29,7 @@ Read this first in every new session. Update it at the end of every session.
 | E005a/b | Volatility-managed exposure (6m vol, monthly data) | NOT SUPPORTED (validation) | Sharpe significantly below buy-and-hold in 1950-89 (no leverage: -0.10; 1.5x: -0.18). Monthly-average data is too crude for this idea; a proper test needs daily prices. Holdout not spent. |
 | E006 | Pattern discovery engine v1: 95 historical patterns, false-discovery control | 2 REPLICATED (holdout, owner-approved) | Of 5 validation survivors, holdout 1990-2023 confirmed: high CAPE -> lower next-12m returns (t -2.67) and high dividend yield -> higher next-12m returns (t +2.82). Interest-rate patterns FAILED (t about 0). Earnings yield missed after correction. Caveat: this confirms the relationship within each era; it is not yet a tested out-of-sample forecast (E003 showed CAPE failing OOS at 10 years). |
 | E007a/b | Historical analog engine (20 nearest past states) | NOT SUPPORTED (validation) | OOS R² -0.05 at both 1m and 12m horizons; trading version significantly worse than buy-and-hold. Holdout not spent. |
+| E008 | Valuation (CAPE + dividend yield) as a real 12m forecast and 100/50 allocation rule | NOT SUPPORTED (holdout, owner-approved) | Forecast worked 1950-89 (OOS R² +0.09) then failed 1990-2022 (OOS R² -0.18). Markets stayed 'expensive' vs history for the entire holdout, so the rule sat at 50% equity 100% of the time: CAGR 5.2% vs 10.0%. Lesson: a real relationship (E006) can still be useless for timing. |
 
 **Honest bottom line:** nothing tested so far beats buy-and-hold on risk-adjusted return with
 statistical confidence. Trend rules reliably cut drawdowns at the cost of return. That is the
@@ -36,7 +37,7 @@ baseline every future model must clear.
 
 ## Next actions (in order)
 1. DIRECTION (owner decision 2026-11-30): Apex is for personal investing, so it uses only data licensed for that use. WRDS dropped; no WRDS data in the project.
-2. E008 (pre-register first): true out-of-sample test of a valuation-based 12m forecast (CAPE, dividend yield) and whether it improves an index-fund allocation net of costs. Persistent predictors inflate in-sample t-stats (Stambaugh bias); E003 already showed CAPE failing OOS at 10 years.
+2. Owner wants a tool that says what/when to invest (daily/weekly) and weighs current events. Plan: weekly briefing + daily risk alerts; every call logged in the prediction ledger and scored; news treated as untested context until it earns a track record.
 2b. Personal decision engine: index-fund core + risk overlay from signals that pass gates + monthly recommendation + forecast scorecard.
 3. News/event patterns: build a dated event database; use Bigdata.com for news history where coverage allows.
 4. Daily price data (needed for a proper volatility-managed test and any short-horizon work).
