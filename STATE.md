@@ -3,7 +3,7 @@
 Read this first in every new session. Update it at the end of every session.
 
 **Last updated:** 2026-11-30 (session 1)
-**Phase:** 0 → 1 (infrastructure built; first controlled experiments run)
+**Phase:** 1 (infrastructure built; first experiment round complete and recorded)
 **Live trading:** none. Paper trading: none yet. No money has been spent.
 
 ## What exists and works
@@ -24,19 +24,18 @@ Read this first in every new session. Update it at the end of every session.
 | E002 | 12-month time-series momentum beats buy-and-hold? | MIXED | Holdout similar to E001. Post-publication (2012–2023) Sharpe significantly WORSE than buy-and-hold (diff -0.30, CI [-0.55, -0.03]). |
 | E003 | Point-in-time CAPE forecasts 10-yr real returns OOS? | NOT SUPPORTED | OOS R² +0.36 in 1950–89, then -0.18 in 1990–2013. Only ~2–4 independent observations per window. |
 | E004a | Logistic model predicts next-month direction? | NOT SUPPORTED | Brier skill vs base rate: -0.06 (validation), -0.01 (holdout). Worse than "always predict the base rate." |
-| E004b | Gradient boosting, same task | **PENDING** | Validation Brier skill -0.09. Holdout NOT yet touched (run was interrupted by user). |
-| Z | Deflated Sharpe audit across all trials | **PENDING** | Needs E004b. |
+| E004b | Gradient boosting, same task | NOT SUPPORTED | Brier skill -0.09 (validation), -0.13 (holdout), both CIs below 0. AUC 0.45 in holdout. Trading version significantly worse than buy-and-hold. Holdout run resumed with user approval after an interruption. |
+| Z | Deflated Sharpe audit across all trials | DONE | 8 trials counted. All strategies clear Sharpe > 0 (trivial in a rising market). Probability of beating buy-and-hold's Sharpe: SMA10 0.70, TSMOM 0.73, logit 0.32, GBM 0.15. None near the 0.95 bar. |
 
 **Honest bottom line:** nothing tested so far beats buy-and-hold on risk-adjusted return with
 statistical confidence. Trend rules reliably cut drawdowns at the cost of return. That is the
 baseline every future model must clear.
 
 ## Next actions (in order)
-1. With user approval: `cd experiments && APEX_HOLDOUT=1 python3 e004_ml_direction.py E004b_gbm && APEX_HOLDOUT=1 python3 z_multiple_testing.py`
-2. Get Shiller's current `ie_data.xls` (user to download from his Yale page) → extend fundamentals past 2023-06.
-3. Start the prospective prediction ledger (`registry/predictions.jsonl`): climatology baseline + any model that passes.
-4. Add cash/T-bill series (FRED TB3MS) to replace the cash-return bounds.
-5. Phase 2 data: survivorship-free stock-level data (WRDS via Ole Miss if available).
+1. Get Shiller's current `ie_data.xls` (user to download from his Yale page) → extend fundamentals past 2023-06.
+2. Start the prospective prediction ledger (`registry/predictions.jsonl`): climatology baseline + any model that passes.
+3. Add cash/T-bill series (FRED TB3MS) to replace the cash-return bounds.
+4. Phase 2 data: survivorship-free stock-level data (WRDS via Ole Miss if available).
 
 ## Known limitations / open data issues
 - Rows after 2023-06 in the Shiller mirror are FRED prices of unverified monthly construction; flagged, not used.
