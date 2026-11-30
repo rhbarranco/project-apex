@@ -4,9 +4,10 @@
     python3 scripts/wrds_download_core.py
 
 LICENSE: WRDS data is for academic, non-commercial research only. Files are written to
-data/incoming/wrds/ (excluded from git). Per the WRDS AI policy, Claude never reads these
-files; analysis scripts run on this Mac and write aggregate results only. The manifest
-written at the end contains only file names, row counts, hashes and timestamps (no data).
+~/ApexWRDS/, OUTSIDE the Project Apex folder, so the AI assistant connected to that folder
+cannot access them (WRDS AI policy) and only you can (WRDS Data Download and Analysis Policy).
+Analysis scripts run on this Mac and write aggregate results only. Delete ~/ApexWRDS when you
+no longer need it or when your Ole Miss affiliation ends.
 
 Expected: 10-40 minutes, roughly 0.5-1.5 GB. Safe to re-run: finished files are skipped.
 """
@@ -19,7 +20,7 @@ from pathlib import Path
 
 import wrds
 
-OUT = Path(__file__).resolve().parents[1] / "data" / "incoming" / "wrds"
+OUT = Path.home() / "ApexWRDS"
 OUT.mkdir(parents=True, exist_ok=True)
 
 MSF_COLS = "permno, permco, date, ret, retx, prc, shrout, vol, cfacpr, cfacshr, hexcd, hsiccd"
