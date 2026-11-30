@@ -66,7 +66,11 @@ if __name__ == "__main__":
     P = panel()
     end = SPLITS["holdout"][1] if HOLDOUT_ON else SPLITS["validation"][1]
     end = str((pd.Timestamp(end) - pd.DateOffset(months=2)).date())  # last month with a known label
+    import sys
+    only = sys.argv[1:] or list(MODELS)  # lets a single model be run, e.g. to resume an interrupted run
     for mid, mk in MODELS.items():
+        if mid not in only:
+            continue
         preds = walk_forward(P, mk, end)
         res = {"validation": evaluate(P, preds, *SPLITS["validation"])}
         if HOLDOUT_ON:
