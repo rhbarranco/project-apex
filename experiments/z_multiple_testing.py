@@ -13,6 +13,7 @@ TRIALS = {
     "E004a logit long/cash": "all", "E004b gbm long/cash": "all",
     "E005a volmanaged cap1.0": "train+validation", "E005b volmanaged cap1.5": "train+validation",
     "E007a analog long/cash": "validation",
+    "E008 valuation 100/50 allocation": "all",
 }
 # E006 tests (95 signal-horizon regressions) are controlled separately by BH-FDR and Holm inside E006.
 
