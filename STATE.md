@@ -2,7 +2,7 @@
 
 Read this first in every new session. Update it at the end of every session.
 
-**Last updated:** 2026-11-30 (session 1)
+**Last updated:** 2026-11-30 (session 1, round 2)
 **Phase:** 1 (infrastructure built; first experiment round complete and recorded)
 **Live trading:** none. Paper trading: none yet. No money has been spent.
 
@@ -26,19 +26,29 @@ Read this first in every new session. Update it at the end of every session.
 | E004a | Logistic model predicts next-month direction? | NOT SUPPORTED | Brier skill vs base rate: -0.06 (validation), -0.01 (holdout). Worse than "always predict the base rate." |
 | E004b | Gradient boosting, same task | NOT SUPPORTED | Brier skill -0.09 (validation), -0.13 (holdout), both CIs below 0. AUC 0.45 in holdout. Trading version significantly worse than buy-and-hold. Holdout run resumed with user approval after an interruption. |
 | Z | Deflated Sharpe audit across all trials | DONE | 8 trials counted. All strategies clear Sharpe > 0 (trivial in a rising market). Probability of beating buy-and-hold's Sharpe: SMA10 0.70, TSMOM 0.73, logit 0.32, GBM 0.15. None near the 0.95 bar. |
+| E005a/b | Volatility-managed exposure (6m vol, monthly data) | NOT SUPPORTED (validation) | Sharpe significantly below buy-and-hold in 1950-89 (no leverage: -0.10; 1.5x: -0.18). Monthly-average data is too crude for this idea; a proper test needs daily prices. Holdout not spent. |
+| E006 | Pattern discovery engine v1: 95 historical patterns, false-discovery control | 5 PASSED VALIDATION, holdout pending | 15 passed naive p<0.05 in 1871-1949 (5 expected by chance); 9 survived FDR; 5 replicated in 1950-89: rising long-term rates -> lower returns (1m and 12m); earnings yield, CAPE, dividend yield -> 12m returns. January effect narrowly missed. |
+| E007a/b | Historical analog engine (20 nearest past states) | NOT SUPPORTED (validation) | OOS R² -0.05 at both 1m and 12m horizons; trading version significantly worse than buy-and-hold. Holdout not spent. |
 
 **Honest bottom line:** nothing tested so far beats buy-and-hold on risk-adjusted return with
 statistical confidence. Trend rules reliably cut drawdowns at the cost of return. That is the
 baseline every future model must clear.
 
 ## Next actions (in order)
-1. Get Shiller's current `ie_data.xls` (user to download from his Yale page) → extend fundamentals past 2023-06.
-2. Start the prospective prediction ledger (`registry/predictions.jsonl`): climatology baseline + any model that passes.
-3. Add cash/T-bill series (FRED TB3MS) to replace the cash-return bounds.
-4. Phase 2 data: survivorship-free stock-level data (WRDS via Ole Miss if available).
+1. With owner approval: E006 holdout run (`cd experiments && APEX_HOLDOUT=1 python3 e006_pattern_discovery.py`).
+2. E008 (pre-register first): combine E006 survivors into a single out-of-sample forecast; caution that valuation
+   predictors are highly persistent, which inflates in-sample t-stats (Stambaugh bias), and E003 already
+   showed CAPE failing out of sample at 10 years.
+3. News/event patterns: build a dated event database; use Bigdata.com for news history where coverage allows.
+4. Daily price data (needed for a proper volatility-managed test and any short-horizon work).
+5. Get Shiller's current `ie_data.xls` (user to download from his Yale page) → extend fundamentals past 2023-06.
+6. Start the prospective prediction ledger (`registry/predictions.jsonl`): climatology baseline + any model that passes.
+7. Add cash/T-bill series (FRED TB3MS) to replace the cash-return bounds.
+8. Phase 2 data: survivorship-free stock-level data (WRDS via Ole Miss if available).
 
 ## Known limitations / open data issues
 - Rows after 2023-06 in the Shiller mirror are FRED prices of unverified monthly construction; flagged, not used.
+- Validation-stage results are recorded with APEX_RECORD=1 (no holdout touched); experiments that fail validation never spend the holdout.
 - Transaction-cost schedule is an unverified assumption (see `apex/config.py`).
 - No true T-bill series before 1953 in hand; cash return reported as bounds.
 - The LLM building this already knows historical outcomes; pre-registration and the holdout guard
