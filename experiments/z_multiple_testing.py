@@ -11,7 +11,10 @@ TRIALS = {
     "E001 SMA10 cash0": "all", "E001 SMA10 cash_longrate": "all",
     "E002 TSMOM cash0": "all", "E002 TSMOM cash_longrate": "all",
     "E004a logit long/cash": "all", "E004b gbm long/cash": "all",
+    "E005a volmanaged cap1.0": "train+validation", "E005b volmanaged cap1.5": "train+validation",
+    "E007a analog long/cash": "validation",
 }
+# E006 tests (95 signal-horizon regressions) are controlled separately by BH-FDR and Holm inside E006.
 
 if __name__ == "__main__":
     assert HOLDOUT_ON, "Run with APEX_HOLDOUT=1 after the experiments are officially recorded."

@@ -24,6 +24,9 @@ from apex.data import shiller  # noqa: E402
 from apex.data.acquire import latest, sha256_of  # noqa: E402
 
 HOLDOUT_ON = os.environ.get("APEX_HOLDOUT") == "1"
+# Official record of a validation-stage result (no holdout touched). Used to permanently log
+# experiments that fail before the holdout, and stage-1/2 results of multi-stage experiments.
+RECORD_VALIDATION = os.environ.get("APEX_RECORD") == "1"
 
 
 def file_sha(p: Path) -> str:
@@ -56,12 +59,13 @@ def record(experiment_id: str, title: str, prereg: str, code_file: str, params: 
         "code_sha256": file_sha(ROOT / code_file),
         "data_sha256": data_hashes(),
         "holdout_evaluated": HOLDOUT_ON,
+        "stage": "holdout" if HOLDOUT_ON else "validation",
         "params": params,
         "results": results,
         "verdict": verdict,
         "notes": notes,
     }
-    if HOLDOUT_ON:
+    if HOLDOUT_ON or RECORD_VALIDATION:
         ledger.append("experiments", rec)
     else:
         print("[debug run: not recorded to permanent registry]")
@@ -70,7 +74,7 @@ def record(experiment_id: str, title: str, prereg: str, code_file: str, params: 
 
 def write_report(name: str, text: str) -> Path:
     REPORTS.mkdir(exist_ok=True)
-    suffix = "" if HOLDOUT_ON else "_DEBUG_no_holdout"
+    suffix = "" if HOLDOUT_ON else ("_validation_stage" if RECORD_VALIDATION else "_DEBUG_no_holdout")
     p = REPORTS / f"{name}{suffix}.md"
     p.write_text(text)
     return p

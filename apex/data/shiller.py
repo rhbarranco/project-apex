@@ -91,6 +91,9 @@ def build_panel(raw: pd.DataFrame | None = None) -> pd.DataFrame:
     out["f_cape_pit"] = real_price_pit / avg10
     out["f_log_cape_pit"] = np.log(out["f_cape_pit"])
     out["f_earn_yield_pit"] = earn_pit / p
+    div_pit = _lagged(d["div"], earnings_lag)  # same interpolation issue as earnings
+    out["f_div_yield_pit"] = div_pit / p
+    out["f_infl12_pit"] = cpi_pit / cpi_pit.shift(12) - 1
     return out
 
 

@@ -24,13 +24,22 @@ def cost_bps_series(index: pd.DatetimeIndex) -> pd.Series:
 
 
 def run(weights: pd.Series, asset_ret: pd.Series, cash_ret: pd.Series,
-        skip: int = DEFAULT_EXECUTION_SKIP, cost_multiplier: float = 1.0) -> pd.DataFrame:
-    w = weights.clip(0.0, 1.0)
+        skip: int = DEFAULT_EXECUTION_SKIP, cost_multiplier: float = 1.0,
+        max_weight: float = 1.0, borrow_spread_annual: float = 0.01,
+        borrow_ret: pd.Series | None = None) -> pd.DataFrame:
+    """max_weight > 1 allows leverage; the borrowed portion pays borrow_ret (default: cash_ret)
+    plus borrow_spread_annual."""
+    w = weights.clip(0.0, max_weight)
     held = w.shift(1 + skip)
-    df = pd.DataFrame({"w": held, "r_asset": asset_ret, "r_cash": cash_ret}).dropna()
+    b = (borrow_ret if borrow_ret is not None else cash_ret)
+    df = pd.DataFrame({"w": held, "r_asset": asset_ret, "r_cash": cash_ret, "r_borrow": b}).dropna()
     turnover = df["w"].diff().abs().fillna(df["w"].abs())  # initial purchase counts
     cost = turnover * cost_bps_series(df.index) * cost_multiplier / 1e4
-    df["gross"] = df["w"] * df["r_asset"] + (1 - df["w"]) * df["r_cash"]
+    cash_w = 1 - df["w"]
+    financing = np.where(cash_w >= 0, cash_w * df["r_cash"],
+                         cash_w * (df["r_borrow"] + borrow_spread_annual / 12))
+    df["gross"] = df["w"] * df["r_asset"] + financing
+    df = df.drop(columns="r_borrow")
     df["cost"] = cost
     df["net"] = df["gross"] - cost
     df["turnover"] = turnover
