@@ -48,9 +48,10 @@ def test_leverage_financing():
 
 
 def test_zeros_are_missing_not_data():
+    """Vintage-agnostic: no fundamental column may contain a literal 0 after loading."""
     raw = shiller.load_raw()
-    assert raw.loc["2024-01-01", "earn"] != 0
-    assert np.isnan(raw.loc["2024-01-01", "earn"])
+    for col in ["div", "earn", "cpi", "long_rate", "cape_shiller"]:
+        assert not (raw[col] == 0).any(), col
 
 
 def test_backtest_timing_skip():
