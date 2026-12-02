@@ -2,7 +2,7 @@
 
 Read this first in every new session. Update it at the end of every session.
 
-**Last updated:** 2026-11-30 (session 1, round 2)
+**Last updated:** 2026-12-02 (E015 insider test)
 **Phase:** 1 (infrastructure built; first experiment round complete and recorded)
 **Live trading:** none. Paper trading: none yet. No money has been spent.
 
