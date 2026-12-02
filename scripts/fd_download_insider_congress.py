@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-MAX_REQUESTS = 800
+MAX_REQUESTS = int(os.environ.get("FD_MAX_REQUESTS", "1700"))  # cumulative; first run used 800 (~$8.66)
 BASE = "https://api.financialdatasets.ai"
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "incoming" / "fd"
@@ -79,6 +79,21 @@ f = sorted(glob.glob(str(ROOT / "data" / "raw" / "sp500_constituents_current" / 
 tickers = [r["Symbol"].strip() for r in csv.DictReader(open(f))]
 print(f"{len(tickers)} tickers; requests used so far: {state['requests']}")
 
+# 2b) House congressional purchases, one window per year
+pol_path = OUT / "house_purchases.jsonl"
+if not state.get("politicians_done"):
+    with pol_path.open("w") as out:
+        for y in range(2012, 2027):
+            q = urllib.parse.urlencode({"chamber": "house", "transaction_type": "purchase", "limit": 5000,
+                                        "filing_date_gte": f"{y}-01-01", "filing_date_lte": f"{y}-12-31"})
+            rows = paged(f"{BASE}/politician-trades?{q}")
+            for r in rows:
+                out.write(json.dumps(r) + "\n")
+            print(f"  House purchases {y}: {len(rows)}")
+    state["politicians_done"] = True
+    save()
+
+
 ins_path = OUT / "insider_purchases.jsonl"
 with ins_path.open("a") as out:
     for i, t in enumerate(tickers):
@@ -101,20 +116,6 @@ with ins_path.open("a") as out:
         if i % 25 == 0:
             save(); print(f"  {i}/{len(tickers)} tickers, {state['requests']} requests used")
 save()
-
-# 3) House congressional purchases, one window per year
-pol_path = OUT / "house_purchases.jsonl"
-if not state.get("politicians_done"):
-    with pol_path.open("w") as out:
-        for y in range(2012, 2027):
-            q = urllib.parse.urlencode({"chamber": "house", "transaction_type": "purchase", "limit": 5000,
-                                        "filing_date_gte": f"{y}-01-01", "filing_date_lte": f"{y}-12-31"})
-            rows = paged(f"{BASE}/politician-trades?{q}")
-            for r in rows:
-                out.write(json.dumps(r) + "\n")
-            print(f"  House purchases {y}: {len(rows)}")
-    state["politicians_done"] = True
-    save()
 
 print(f"\nDone. Billable requests used: {state['requests']} of the {MAX_REQUESTS} cap. "
       f"Tickers done: {len(state['done'])}; errors: {len(state['errors'])}.")

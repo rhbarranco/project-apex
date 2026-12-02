@@ -29,3 +29,19 @@ validation; then the same in the holdout, run once. A pass leads only to a clean
 point-in-time index membership and to forward paper trading, never straight to live use.
 
 **Budget control.** Download script stops at 800 billable requests and on any HTTP 402.
+
+## Addendum, 2026-12-02 (written before any return was computed)
+Budget outcome: $16.08 of the $20 bought 995 requests. Insider data was fetched for 170 of 503
+tickers, in S&P 500 list order (company name A through F, roughly). House data covers 2014 only.
+
+- **E015a runs on the 170-ticker universe.** Benchmark = equal-weight of those same 170 tickers.
+  Smaller universe means fewer signal stocks per quarter and less power; the 10-stock minimum stays.
+  Tickers that errored (BRK.B, BF.B: HTTP 400) are excluded.
+- **Operational definitions fixed now:** officer or director = `is_board_director` true OR a
+  non-blank `title` (blank-title, non-director filers are mostly 10% holders and are excluded).
+  Common stock = `security_title` not containing preferred, depositary, note, warrant, option,
+  debenture or unit. Value = a single transaction's `transaction_value` >= 25,000.
+- **Formation dates:** last trading day of Feb, May, Aug, Nov, from 2009-11 to 2026-08 (the last
+  quarter with a complete 3-month hold ends 2026-11-30). Period assignment by formation year.
+- **E015b is not run.** One year of House data cannot support a train/validation/holdout test. It
+  stays pre-registered and untested; finishing the download would cost roughly $25 more.
