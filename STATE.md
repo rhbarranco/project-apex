@@ -77,5 +77,5 @@ baseline every future model must clear.
 - Data note: Shiller mirror updated 2026-11-30; fundamentals now run to 2026-11 (recent months partly estimates).
 - 2026-11-30 month-end decision (rule v1): SPY 731.88 vs 10-month average 732.25 (-0.05%) -> SAFE for December. Logged in registry/model_portfolio.jsonl.
 - Rule v2 (2% band) effective with the Dec 31, 2026 decision; implemented in scripts/live_signal.py and stated in the Live Log.
-- Audit A-list status (2026-11-30): A1 done (E009), A2 done (E010), A5/A6/A8 done (scheduled task prompts updated), A7 done. A3/A4 (private GitHub repo for fixed code and tamper-evident log) pending: Ryan is creating a GitHub account and an empty private repo named project-apex.
+- Audit A-list status (2026-11-30): A1 done (E009), A2 done (E010), A5/A6/A8 done (scheduled task prompts updated), A7 done. A3/A4 done 2026-12-02: code and ledgers live in the private repo github.com/rhbarranco/project-apex (branch main). The daily check clones it, runs tests and chain checks, computes the stance with scripts/live_signal.py, appends SPY closes, logs to the ledger and pushes; the weekly briefing clones read-only and audits the daily commits.
 - Sync note: parts of this STATE were written while the Mac was offline; sync at the next session.
