@@ -4,3 +4,5 @@ __pycache__/
 
 # WRDS-licensed data: academic use only, never commit or share
 data/incoming/wrds/
+# Financial Datasets downloads (personal-use data)
+data/incoming/fd/
