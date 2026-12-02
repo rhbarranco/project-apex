@@ -16,6 +16,9 @@ TRIALS = {
     "E008 valuation 100/50 allocation": "all",
     "E009 live month-end rule": "2000-2026", "E009 tested construction on SPY": "2000-2026",
     "E010 band 1%": "2000-2026", "E010 band 2% (adopted)": "2000-2026", "E010 half-step": "2000-2026",
+    "E011 weekly sector rotation": "train+validation", "E012 sector reversal 4w": "all",
+    "E013 news sentiment": "train+validation", "E014 13F fund flows": "train+validation",
+    "E015a insider buying 3m": "train+validation", "E015a insider buying 6m (secondary)": "train+validation",
 }
 # E006 tests (95 signal-horizon regressions) are controlled separately by BH-FDR and Holm inside E006.
 
