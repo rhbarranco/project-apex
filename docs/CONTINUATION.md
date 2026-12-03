@@ -10,8 +10,9 @@ tested increments: point-in-time fact contract (`apex/pit.py`), Philadelphia Fed
 (`apex/data/rtdsm.py`), byte-identical import of the package's symbolic grammar (`apex/discovery/`),
 and a durable queue (`apex/queue.py`). One bounded batch ran through the queue: **E017**, a 4,096-formula
 search for month t+2 S&P excess returns, 1881–1989, with a full-search circular-shift null (B = 199).
-It **passed its pre-registered validation gates** (search-adjusted p = 0.010). Its frozen formula and a
-pre-registered one-time holdout test (**E017H**, 1990–2023) await the owner's approval. Not run.
+It **passed its pre-registered validation gates** (search-adjusted p = 0.010), then **failed its one-time
+holdout** (E017H, approved by the owner 2026-12-03): out-of-sample R² -0.64% over 1990–2023, Clark–West
+p = 0.54; the long/cash rule earned 9.8%/yr vs 10.2% buy-and-hold. The E017 family is closed.
 
 ## Evidence (implemented and tested)
 | Item | Evidence |
@@ -49,8 +50,7 @@ alignment, not the series' own dynamics, carries any signal.
 ## Restart instructions
 1. `git clone https://github.com/rhbarranco/project-apex && git checkout phase2`
 2. `python3 -m pytest -q tests/` (expect 31 pass) and verify ledger chains.
-3. Owner decision pending: approve or decline E017H. If approved: write `experiments/e017h_holdout.py`
-   exactly per `prereg/E017H_holdout_frozen_formula.md`, commit, then run with `APEX_HOLDOUT=1`
-   (ledger.holdout_guard logs access). Do not refit or reselect.
+3. E017H is done (holdout_access record E017H #1). Do not rerun it or reopen the E017 family without a
+   new pre-registration that counts it.
 4. Next increments: an SEC Form 4 or FRED-MD adapter from owner-downloaded files; a stock-panel
    date-group splitter with joint purging; then source ablation tests.
