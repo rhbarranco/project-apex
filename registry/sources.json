@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "status_vocabulary": ["discovered", "evaluated", "adapter_built", "sample_validated", "operational", "degraded", "blocked"],
+  "notes": "Status reflects what was verified, not what a website claims. 'network_cloud' and 'network_mac_vm' record a direct HTTPS test from each shell on the verification date (000 = refused by the egress allowlist). A connector reached through Claude tools is not reachable by an unattended local worker.",
+  "sources": [
+    {
+      "id": "shiller_github_mirror",
+      "name": "Shiller S&P composite (datasets/s-and-p-500 GitHub mirror)",
+      "url": "https://github.com/datasets/s-and-p-500",
+      "coverage": "1871-01 to 2026-11 (fundamentals partly estimated in recent months)",
+      "granularity": "monthly", "geography": "US", "securities": "S&P composite index",
+      "publication_delay": "mirror refresh irregular; prices are monthly averages (E000)",
+      "access": "free, no auth", "license": "academic data; mirror license per repository",
+      "revisions": "earnings/dividends interpolated pre-1926; recent rows revised",
+      "point_in_time": "no (current vintage only)",
+      "status": "operational", "adapter": "apex/data/acquire.py + apex/data/shiller.py",
+      "network_cloud": 200, "last_success": "2026-11-30", "last_verified": "2026-12-03",
+      "used_by": ["E000-E010"], "claim_source": "registry/data_manifest.jsonl"
+    },
+    {
+      "id": "vix_github_mirror",
+      "name": "CBOE VIX daily (datasets/finance-vix GitHub mirror)",
+      "url": "https://raw.githubusercontent.com/datasets/finance-vix/main/data/vix-daily.csv",
+      "coverage": "1990-01 onward", "granularity": "daily", "geography": "US", "securities": "VIX index",
+      "publication_delay": "mirror lags the close by up to a few days",
+      "access": "free, no auth", "license": "CBOE terms; personal research use",
+      "revisions": "none expected", "point_in_time": "close-of-day value",
+      "status": "operational", "adapter": "scheduled task curl + live_signal.py --vix",
+      "network_cloud": 200, "last_success": "2026-12-03", "last_verified": "2026-12-03",
+      "used_by": ["live system"], "claim_source": "curl test 2026-12-03"
+    },
+    {
+      "id": "bigdata_prices",
+      "name": "Bigdata.com prices, dividends, earnings history, 13F, sentiment (connector)",
+      "url": "https://bigdata.com",
+      "coverage": "daily prices from 2000 (ETFs from listing); earnings history back to 1985 for at least one large cap; 13F from 2013",
+      "granularity": "daily / quarterly", "geography": "global", "securities": "listed companies and ETFs, current entities",
+      "publication_delay": "end of day",
+      "access": "account connector via Claude tools only; 5,000 rows per call; IDs x days <= 32,000",
+      "license": "account terms; do not redistribute",
+      "revisions": "split-adjusted, not dividend-adjusted; delisted coverage unverified",
+      "point_in_time": "prices yes; universe NO (current entities, survivorship-biased)",
+      "status": "operational", "adapter": "sandbox pulls transcribed to data/raw (E011-E016)",
+      "network_cloud": "n/a (MCP connector)", "last_success": "2026-12-02", "last_verified": "2026-12-02",
+      "limitations": "Not reachable from an unattended worker without a Claude session.",
+      "used_by": ["E011", "E012", "E013", "E014", "E015a", "E016", "live system"], "claim_source": "session logs"
+    },
+    {
+      "id": "financial_datasets",
+      "name": "Financial Datasets API (insider trades, House trades, fundamentals)",
+      "url": "https://financialdatasets.ai",
+      "coverage": "insider trades filed from 2009-06; House trades from 2014 in sample",
+      "granularity": "event", "geography": "US", "securities": "US listed",
+      "publication_delay": "filing date available",
+      "access": "paid credits; key held only by owner; REST blocked from cloud shell",
+      "license": "personal license; files kept on owner's Mac, gitignored",
+      "revisions": "unknown", "point_in_time": "filing_date supports PIT",
+      "status": "degraded", "adapter": "scripts/fd_download_insider_congress.py (owner runs it)",
+      "network_cloud": "000", "last_success": "2026-12-02", "last_verified": "2026-12-03",
+      "limitations": "Balance $3.92; politician endpoint about 4x insider cost. No further spending without approval.",
+      "used_by": ["E015a"], "claim_source": "fd_manifest.json, get_balance 2026-12-02"
+    },
+    {
+      "id": "sec_edgar",
+      "name": "SEC EDGAR (submissions, XBRL company facts, Form 4)",
+      "url": "https://www.sec.gov/edgar",
+      "coverage": "1993+ filings; XBRL 2009+", "granularity": "event", "geography": "US", "securities": "SEC registrants",
+      "publication_delay": "acceptance timestamp per filing",
+      "access": "free; fair-access policy requires a descriptive User-Agent with contact",
+      "license": "public domain (US government)", "point_in_time": "accession-level acceptance times",
+      "status": "blocked", "network_cloud": "000", "network_mac_vm": "000", "last_verified": "2026-12-03",
+      "limitations": "Both shells refuse sec.gov. Needs the owner to download on his Mac browser, or an allowlist change. User-Agent contact must be chosen by the owner.",
+      "claim_source": "curl test 2026-12-03"
+    },
+    {
+      "id": "fred_alfred",
+      "name": "FRED / ALFRED / FRED-MD vintages",
+      "url": "https://fred.stlouisfed.org",
+      "coverage": "1919+ series; ALFRED vintages; FRED-MD monthly vintages 1999+",
+      "granularity": "daily to quarterly", "geography": "US",
+      "access": "free; API key for API; FRED-MD CSVs without key",
+      "license": "varies by series; many public domain",
+      "point_in_time": "ALFRED and FRED-MD vintages support it",
+      "status": "blocked", "network_cloud": "000", "network_mac_vm": "000", "last_verified": "2026-12-03",
+      "limitations": "fred.stlouisfed.org and files.stlouisfed.org refused by both shells.",
+      "claim_source": "curl test 2026-12-03"
+    },
+    {
+      "id": "philly_fed_rtdsm",
+      "name": "Philadelphia Fed Real-Time Data Set (real output vintages)",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research",
+      "coverage": "vintages 1965+", "granularity": "quarterly/monthly vintages", "geography": "US",
+      "access": "free", "license": "public research data", "point_in_time": "yes (vintage matrix)",
+      "status": "discovered",
+      "adapter": "reported built in project-apex-independent-research.zip (not yet received or inspected)",
+      "network_cloud": "000", "network_mac_vm": "000", "last_verified": "2026-12-03",
+      "limitations": "ZIP not available in this session; site refused by both shells.",
+      "claim_source": "Phase II brief p.2 (unverified here)"
+    },
+    {
+      "id": "gdelt",
+      "name": "GDELT 2.0 event and mention tables",
+      "url": "https://www.gdeltproject.org",
+      "coverage": "2015-02+ (v2)", "granularity": "15 minutes", "geography": "global",
+      "access": "free bulk files", "license": "open with attribution",
+      "point_in_time": "needs first-seen/mention time, not event date",
+      "status": "blocked", "network_cloud": "000", "network_mac_vm": "000", "last_verified": "2026-12-03",
+      "claim_source": "curl test 2026-12-03"
+    },
+    {
+      "id": "govinfo",
+      "name": "GovInfo (bill status, Federal Register)",
+      "url": "https://api.govinfo.gov",
+      "access": "free API key", "license": "public domain",
+      "status": "blocked", "network_cloud": "000", "last_verified": "2026-12-03",
+      "claim_source": "curl test 2026-12-03"
+    },
+    {
+      "id": "ken_french",
+      "name": "Kenneth French Data Library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "coverage": "1926+ factors and portfolios", "access": "free", "license": "academic",
+      "status": "blocked", "network_cloud": "000", "last_verified": "2026-12-03",
+      "limitations": "Owner could download zipped CSVs into data/incoming/ by hand.",
+      "claim_source": "curl test 2026-12-03"
+    },
+    {
+      "id": "wrds",
+      "name": "WRDS (CRSP, Compustat)",
+      "url": "https://wrds-www.wharton.upenn.edu",
+      "access": "institutional login via Ole Miss", "license": "academic, non-commercial; no LLM loading",
+      "status": "blocked",
+      "limitations": "Dropped by owner decision 2026-11-30 for personal-investing use and license terms.",
+      "last_verified": "2026-11-30", "claim_source": "owner decision"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Read this first in every new session. Update it at the end of every session.
 
-**Last updated:** 2026-12-02 (E015 insider test)
+**Last updated:** 2026-12-03 (Phase II brief received; Milestone 1 audit on branch phase2)
 **Phase:** 1 (infrastructure built; first experiment round complete and recorded)
 **Live trading:** none. Paper trading: none yet. No money has been spent.
 
@@ -80,3 +80,10 @@ baseline every future model must clear.
 - Rule v2 (2% band) effective with the Dec 31, 2026 decision; implemented in scripts/live_signal.py and stated in the Live Log.
 - Audit A-list status (2026-11-30): A1 done (E009), A2 done (E010), A5/A6/A8 done (scheduled task prompts updated), A7 done. A3/A4 done 2026-12-02: code and ledgers live in the private repo github.com/rhbarranco/project-apex (branch main). The daily check clones it, runs tests and chain checks, computes the stance with scripts/live_signal.py, appends SPY closes, logs to the ledger and pushes; the weekly briefing clones read-only and audits the daily commits.
 - Sync note: parts of this STATE were written while the Mac was offline; sync at the next session.
+
+
+## Phase II (branch `phase2`)
+- Brief: docs/briefs/2026-12-02_Phase2_Master_Instructions.pdf. Audit: docs/PHASE2_AUDIT.md.
+- Done: component inventory; registry/sources.json (statuses tested 2026-12-03); apex/pit.py fact contract and as-of join with leakage/poisoning tests (16 tests pass).
+- Blocked: companion ZIP not received; SEC/FRED/Philadelphia Fed/GDELT unreachable from both shells.
+- Defect: 2026-12-02 daily check updated the Live Log but pushed no commit; prompt fixed 2026-12-03, verify next run.
