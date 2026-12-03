@@ -1,0 +1,21 @@
+{
+ "result": {
+  "criteria": {
+   "beats_div_yield_ols": true,
+   "beats_mean": true,
+   "beats_ridge": true,
+   "below_1_in_3_of_4_folds": true,
+   "search_adjusted_p_lt_0.05": true
+  },
+  "null_quantiles": {
+   "0.05": 0.9704873539048801,
+   "0.5": 0.9859708333205549,
+   "0.95": 0.9917711555176603
+  },
+  "observed_best_objective": 0.9590648296503437,
+  "p_search_adjusted": 0.01,
+  "promote_to_holdout_candidate": true
+ },
+ "seconds": 0.05239079599999741,
+ "step": "finalize"
+}

@@ -154,8 +154,8 @@ def main():
          f"Fold relative MSE (1950s, 60s, 70s, 80s): {', '.join(f'{x:.3f}' for x in s['winner_fold_rel_mse'])}",
          f"Ridge: {', '.join(f'{x:.3f}' for x in base['ridge'])}; dividend-yield OLS: {', '.join(f'{x:.3f}' for x in base['div_yield_ols'])}",
          f"Candidates beating the mean in all 4 folds: {s['n_beating_mean_all_folds']} of {BUDGET}.",
-         f"Full-search null (199 circular-shift reruns): median best objective {f['null_quantiles'][0.5]:.4f}, "
-         f"5% {f['null_quantiles'][0.05]:.4f}; search-adjusted p = {f['p_search_adjusted']:.3f}.",
+         f"Full-search null (199 circular-shift reruns): median best objective {f['null_quantiles']['0.5']:.4f}, "
+         f"5% {f['null_quantiles']['0.05']:.4f}; search-adjusted p = {f['p_search_adjusted']:.3f}.",
          f"Criteria: {json.dumps(f['criteria'])}",
          f"\nResources: {json.dumps(resources)}",
          f"\nCandidate ledger sha256 {s['ledger_sha256']} (results/E017/candidate_ledger.jsonl)."]

@@ -15,7 +15,7 @@ Work happens on branch `phase2`; `main` stays the production branch the schedule
 | Hygiene | Committed `__pycache__` files removed from the index on `phase2`. |
 | Compute | Cloud shell: 2 CPUs, 7 GB RAM, ~30 GB free disk, Python 3 with numpy, pandas 3.0, scipy, scikit-learn. Mac VM shell: 4 CPUs. No GPU. |
 | Network | Both shells reach only GitHub and PyPI. SEC, FRED, Philadelphia Fed, GDELT, GovInfo, Ken French: refused (HTTP 000). Bigdata.com and Financial Datasets work only through Claude connectors. |
-| Companion ZIP | `project-apex-independent-research.zip` **not received**. Nothing from it has been inspected, run or integrated. |
+| Companion package | Received 2026-12-03 as an unzipped folder; 36 files verified; 13 tests pass in isolation. See docs/CONTINUATION.md. |
 
 ## Component inventory
 
@@ -24,15 +24,15 @@ Work happens on branch `phase2`; `main` stays the production branch the schedule
 | L0 data | Vintaged raw files + SHA-256 manifest | implemented | `apex/data/acquire.py`, `registry/data_manifest.jsonl` |
 | L0 data | Machine-readable source registry | partial | `registry/sources.json` created today (11 sources, statuses tested); no automated freshness checks yet |
 | L0 data | Common PIT fact contract (entity_id, available_at, vintage_id, …) | missing | Current panels use fixed lags, not per-fact availability |
-| L0 data | Philadelphia Fed vintage reader | blocked | In the ZIP (not received); site unreachable from shells |
+| L0 data | Philadelphia Fed vintage reader | implemented and tested | `apex/data/rtdsm.py` (2026-12-03), as-of equals upstream on 3 dates |
 | L0 data | SEC / FRED-MD adapter | blocked | Network allowlist; would need owner downloads |
 | L0 data | Historical stock universe with delistings | missing | Only current constituents (survivorship-biased; flagged in E014/E015a) |
 | L1 research | Pre-registered experiments E000–E016 | implemented | `prereg/`, `experiments/`, `reports/` |
-| L1 research | Symbolic expression search | missing | In the ZIP (not received) |
-| L1 research | Durable experiment queue / local worker | missing | Experiments run by hand inside chat sessions |
+| L1 research | Symbolic expression search | implemented and tested | `apex/discovery/` byte-identical upstream; E017 run |
+| L1 research | Durable experiment queue / local worker | partial | `apex/queue.py` tested (resume, locks, budgets); no resident worker process |
 | L2 validation | Holdout guard, hash-chained ledgers | implemented | `apex/ledger.py` |
 | L2 validation | NW t, bootstrap Sharpe diff, PSR/DSR, OOS R², Clark-West, Holm/BH | implemented | `apex/stats.py`, E006, Z audit |
-| L2 validation | Search-wide null (repeat whole selection) | missing | Needed before any large formula search |
+| L2 validation | Search-wide null (repeat whole selection) | implemented (E017) | Circular-shift rerun of the full search, B=199; not yet a shared utility |
 | L2 validation | Purge/embargo for overlapping labels | partial | Handled ad hoc (NW lags, skip months); no shared utility |
 | L2 validation | Calibration checks | partial | Brier score in live predictions; no reliability curves |
 | L3 models | Model population / champion-challenger | missing | One live rule (E001/E010) |

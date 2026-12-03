@@ -1,0 +1,128 @@
+{
+ "budget": {
+  "candidates": 4096,
+  "max_wall_seconds": 3000,
+  "null_replicates": 199
+ },
+ "expected_outputs": [
+  "results/E017/candidate_ledger.jsonl",
+  "queue checkpoints",
+  "reports/E017_symbolic_search*.md",
+  "registry/experiments.jsonl"
+ ],
+ "history": [
+  {
+   "at": "2026-12-03T15:07:03.011955+00:00",
+   "from": "queued",
+   "note": "resume with 0 steps done",
+   "to": "running"
+  },
+  {
+   "at": "2026-12-03T15:07:03.785881+00:00",
+   "from": "running",
+   "note": "search",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:07:16.337276+00:00",
+   "from": "checkpointed",
+   "note": "null_00",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:07:28.861312+00:00",
+   "from": "checkpointed",
+   "note": "null_01",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:07:41.908025+00:00",
+   "from": "checkpointed",
+   "note": "null_02",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:07:53.187440+00:00",
+   "from": "checkpointed",
+   "note": "null_03",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:08:05.308460+00:00",
+   "from": "checkpointed",
+   "note": "null_04",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:08:18.318013+00:00",
+   "from": "checkpointed",
+   "note": "null_05",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:08:30.985913+00:00",
+   "from": "checkpointed",
+   "note": "null_06",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:08:45.179557+00:00",
+   "from": "checkpointed",
+   "note": "null_07",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:08:58.258745+00:00",
+   "from": "checkpointed",
+   "note": "null_08",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:09:10.892510+00:00",
+   "from": "checkpointed",
+   "note": "null_09",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:09:10.953885+00:00",
+   "from": "checkpointed",
+   "note": "baselines",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:09:11.008307+00:00",
+   "from": "checkpointed",
+   "note": "finalize",
+   "to": "checkpointed"
+  },
+  {
+   "at": "2026-12-03T15:09:11.009082+00:00",
+   "from": "checkpointed",
+   "note": "",
+   "to": "completed"
+  }
+ ],
+ "hypothesis_family": "symbolic one-term, Shiller monthly, t+2 excess",
+ "job_id": "E017-symbolic-monthly-v1",
+ "kind": "e017",
+ "prereg": "E017_symbolic_search_monthly.md",
+ "priority": 5,
+ "seed": 20261203,
+ "state": "completed",
+ "steps": [
+  "search",
+  "null_00",
+  "null_01",
+  "null_02",
+  "null_03",
+  "null_04",
+  "null_05",
+  "null_06",
+  "null_07",
+  "null_08",
+  "null_09",
+  "baselines",
+  "finalize"
+ ],
+ "submitted_at": "2026-12-03T15:07:03.010314+00:00"
+}

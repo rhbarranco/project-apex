@@ -1,0 +1,38 @@
+{
+ "result": {
+  "best_objective": 0.9590648296503437,
+  "candidate_fold_fits": 16384,
+  "fold_sizes": [
+   [
+    824,
+    120
+   ],
+   [
+    944,
+    120
+   ],
+   [
+    1064,
+    120
+   ],
+   [
+    1184,
+    118
+   ]
+  ],
+  "formula": "add(slog(f_earn_yield_pit),sub(sq(f_earn_yield_pit),f_long_rate_chg12))",
+  "ledger_sha256": "6da1d0b06344078ce11b367a641f2836fd2d98515458b89fb867b550999a3fca",
+  "n_beating_mean_all_folds": 231,
+  "rows": 1306,
+  "seconds": 0.6554098880000083,
+  "winner": 1652,
+  "winner_fold_rel_mse": [
+   0.9551635703827428,
+   0.9661384216563315,
+   0.9870589041600892,
+   0.9250984224022112
+  ]
+ },
+ "seconds": 0.7715969849999738,
+ "step": "search"
+}

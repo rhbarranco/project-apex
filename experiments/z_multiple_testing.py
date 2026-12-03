@@ -20,6 +20,7 @@ TRIALS = {
     "E013 news sentiment": "train+validation", "E014 13F fund flows": "train+validation",
     "E015a insider buying 3m": "train+validation", "E015a insider buying 6m (secondary)": "train+validation",
     "E016 multi-asset dual momentum top3": "train+validation",
+    "E017 symbolic one-term search (4096 formulas, one family; full-search null B=199)": "train+validation",
 }
 # E006 tests (95 signal-horizon regressions) are controlled separately by BH-FDR and Holm inside E006.
 
