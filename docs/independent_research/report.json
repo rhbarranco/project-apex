@@ -1,0 +1,135 @@
+{
+  "status": "completed_engineering_run_no_promotion",
+  "plan_sha256": "f584def755c426e6b7df969bf2bc26a3dd5b5d8b4ee55c93317ae6f02e79e724",
+  "environment": {
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+    "numpy": "2.0.2",
+    "pandas": "2.2.3",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "logical_cpus": 12,
+    "thread_caps": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "input": {
+    "raw_pre1990_rows": 17084,
+    "usable_rows": 17064,
+    "features": 18,
+    "start": "1926-07-27",
+    "end": "1989-12-29",
+    "load_feature_generation_seconds": 0.8740450000000001,
+    "point_in_time_certified": false
+  },
+  "search": {
+    "winner": 3448,
+    "seconds": 1.7916958330000001,
+    "fold_seconds": [
+      0.48218570900000013,
+      0.5823627499999999,
+      0.7042042500000001
+    ],
+    "candidate_count": 4096,
+    "candidate_fold_fits": 12288,
+    "candidates_per_second": 2286.1023196898846,
+    "candidate_fold_fits_per_second": 6858.306959069653,
+    "row_formula_evaluations": 147668992,
+    "row_formula_evaluations_per_second": 82418560.82945971
+  },
+  "selected_formula": "div1p(slog(market_lag1),sq(market_mean5))",
+  "folds": [
+    {
+      "train_start": "1926-07-27",
+      "train_end": "1949-12-23",
+      "validation_start": "1950-01-03",
+      "validation_end": "1959-12-31",
+      "train_rows": 6918,
+      "validation_rows": 2598,
+      "selected_r2_vs_mean": 0.03175867122961595
+    },
+    {
+      "train_start": "1926-07-27",
+      "train_end": "1959-12-23",
+      "validation_start": "1960-01-04",
+      "validation_end": "1969-12-31",
+      "train_rows": 9516,
+      "validation_rows": 2489,
+      "selected_r2_vs_mean": 0.058428097007473756
+    },
+    {
+      "train_start": "1926-07-27",
+      "train_end": "1969-12-23",
+      "validation_start": "1970-01-02",
+      "validation_end": "1979-12-31",
+      "train_rows": 12005,
+      "validation_rows": 2526,
+      "selected_r2_vs_mean": 0.06603171325302848
+    }
+  ],
+  "terminal": {
+    "start": "1980-01-02",
+    "end": "1989-12-29",
+    "rows": 2528,
+    "symbolic": {
+      "mse": 9.180370507658086e-05,
+      "rmse": 0.009581425002398175,
+      "r2_vs_frozen_training_mean": 0.014315260138649033
+    },
+    "mean": {
+      "mse": 9.313698524894909e-05,
+      "rmse": 0.009650750501849537,
+      "r2_vs_frozen_training_mean": 0.0
+    },
+    "zero": {
+      "mse": 9.324097705696204e-05,
+      "rmse": 0.009656136756330766,
+      "r2_vs_frozen_training_mean": -0.0011165468555267566
+    },
+    "ridge": {
+      "mse": 9.207241885566545e-05,
+      "rmse": 0.009595437397829525,
+      "r2_vs_frozen_training_mean": 0.011430114367972255
+    },
+    "conditional_block_interval": {
+      "mse_improvement": 1.3332801723682297e-06,
+      "ci95": [
+        3.731640083387122e-07,
+        2.2608113231712185e-06
+      ],
+      "block_rows": 20,
+      "replicates": 1000,
+      "search_adjusted": false
+    }
+  },
+  "macro": {
+    "normalized_cells": 142807,
+    "vintages": 734,
+    "vintage_first": "1965-12-01 00:00:00+00:00",
+    "vintage_last": "2027-01-01 00:00:00+00:00",
+    "normalization_seconds": 5.690589667000001,
+    "asof_queries": 288,
+    "asof_seconds": 10.082265375,
+    "asof_queries_per_second": 28.56500888323424,
+    "conservative_availability": "First day of month after labeled monthly vintage, UTC",
+    "predictive_evaluation": false
+  },
+  "synthetic_control": {
+    "kind": "synthetic_planted_interaction",
+    "formula": "mul(x0,x1)",
+    "r2": 0.9953967722265316,
+    "candidate_count": 512,
+    "purpose": "Implementation recovery check; no financial evidence"
+  },
+  "peak_process_rss_bytes": 360759296,
+  "total_seconds": 18.629202042,
+  "limits": [
+    "Latest revised factor history is not PIT data.",
+    "No transaction costs or executable portfolios modeled.",
+    "Single-machine single-pass timing, not a repeated throughput distribution.",
+    "Search selection biases validation; conditional bootstrap is not multiplicity correction.",
+    "No score uses market observations dated 1990 or later.",
+    "No new global holdout was created."
+  ]
+}

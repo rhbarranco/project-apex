@@ -1,0 +1,9 @@
+{
+  "initial_issue": "RuntimeWarnings from native matmul; original results finite",
+  "resolution": "Equivalent explicit einsum contractions; no RuntimeWarnings",
+  "maximum_absolute_prediction_difference": 1.721713049906981e-16,
+  "tolerance": 1e-12,
+  "new_search_or_terminal_label_scoring": false,
+  "original_benchmark_code": "source_snapshot/",
+  "current_source_difference": "ridge baseline arithmetic only"
+}

@@ -1,0 +1,16 @@
+{
+  "observed_at_utc": "2026-12-02T16:35:45.607630+00:00",
+  "mode": "read_only_no_imports",
+  "source_root": "/Users/ryanbarranco/Desktop/Project Apex",
+  "files": {
+    "README.md": "80fa13f0bafb3048ea30a6549ceb9119eb1df82c1276f137ddfe6777cf3d4af8",
+    "STATE.md": "9c44fc5ca565dbf9350c32ec5f4d2a296b444804aba04c8c8b05fc444eef9940",
+    "docs/ARCHITECTURE.md": "a00c35b34945ffd02eec525759d95bb3edfb5143d42e810fba7003a7eaf7ac65",
+    "docs/DATA_REGISTRY.md": "27d420febfbba3908b48564bff930c07566bee21799d6ffec9218938c24f7174",
+    "apex/config.py": "02276b8f234a50c470176d464b5070bd0e77be4f404a1d2a087beaa20b292432",
+    "apex/ledger.py": "16c6bee3e6f1be2e833f680940ac0c86a7306880690d10795608dc21b1a733ad",
+    "apex/patterns.py": "efc0db84b7cefabd5df816c53b7b9f6ac5d6cb40918f2b669c13f12a1ff943ae",
+    "experiments/common.py": "b63dfcabf0189ae84382cb905dbeaef5d96901bbbcb8434cdacf09d7398afd15"
+  },
+  "scope": "Architecture and interfaces only. No environment, credentials, private market-data values, Git operations or repository execution."
+}
