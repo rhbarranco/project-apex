@@ -2,7 +2,7 @@
 
 Read this first in every new session. Update it at the end of every session.
 
-**Last updated:** 2026-12-03 (E017H holdout: not supported; see docs/CONTINUATION.md)
+**Last updated:** 2026-12-04 (E018 earnings drift: not supported; see docs/CONTINUATION.md)
 **Phase:** 1 (infrastructure built; first experiment round complete and recorded)
 **Live trading:** none. Paper trading: none yet. No money has been spent.
 
@@ -36,6 +36,7 @@ Read this first in every new session. Update it at the end of every session.
 | E015b | Congressional (House) buying | NOT RUN | $20 budget bought only 2014 House data; finishing would cost ~$25 more. Pre-registration stands. |
 | E016 | Multi-asset momentum (top 3 of stocks, intl, EM, REITs, gold, commodities, bonds; monthly) | NOT SUPPORTED (validation) | Sharpe 0.27 vs SPY 0.92 in 2014-19 (p 0.99 the wrong way); 3.3%/yr vs 11.9%. Cut 2008 drawdown to -23% vs -51% but lagged badly after. Holdout not spent. |
 | E017 | Bounded symbolic search (4,096 formulas), monthly S&P excess return t+2 (branch phase2) | PASSED VALIDATION, then NOT SUPPORTED (holdout E017H) | Validation 1950-89: search-adjusted p 0.010. Holdout 1990-2023 (one-time, approved): out-of-sample R² -0.6%, Clark-West p 0.54; long/cash rule 9.8%/yr vs 10.2% buy-and-hold. Family closed. |
+| E018 | Earnings surprise drift: long top-quintile surprise, short bottom quintile, S&P 500, monthly (branch phase2) | NOT SUPPORTED (validation) | Before costs +0.17%/month in 2013-19 (+0.25% in 2001-12); after 40 bps monthly trading costs -0.23%/month (t -1.04). Long-only top quintile trailed the index. Holdout not spent. |
 | Z | Deflated Sharpe audit across all trials | DONE | 8 trials counted. All strategies clear Sharpe > 0 (trivial in a rising market). Probability of beating buy-and-hold's Sharpe: SMA10 0.70, TSMOM 0.73, logit 0.32, GBM 0.15. None near the 0.95 bar. |
 | E005a/b | Volatility-managed exposure (6m vol, monthly data) | NOT SUPPORTED (validation) | Sharpe significantly below buy-and-hold in 1950-89 (no leverage: -0.10; 1.5x: -0.18). Monthly-average data is too crude for this idea; a proper test needs daily prices. Holdout not spent. |
 | E006 | Pattern discovery engine v1: 95 historical patterns, false-discovery control | 2 REPLICATED (holdout, owner-approved) | Of 5 validation survivors, holdout 1990-2023 confirmed: high CAPE -> lower next-12m returns (t -2.67) and high dividend yield -> higher next-12m returns (t +2.82). Interest-rate patterns FAILED (t about 0). Earnings yield missed after correction. Caveat: this confirms the relationship within each era; it is not yet a tested out-of-sample forecast (E003 showed CAPE failing OOS at 10 years). |

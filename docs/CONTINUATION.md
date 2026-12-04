@@ -14,6 +14,14 @@ It **passed its pre-registered validation gates** (search-adjusted p = 0.010), t
 holdout** (E017H, approved by the owner 2026-12-03): out-of-sample R² -0.64% over 1990–2023, Clark–West
 p = 0.54; the long/cash rule earned 9.8%/yr vs 10.2% buy-and-hold. The E017 family is closed.
 
+## Update 2026-12-04
+E018 (earnings surprise drift, pre-registered at 2c764fd before prices were pulled) failed validation:
++0.17%/month before costs, -0.23% after 40 bps/month (NW t -1.04). New raw data: Bigdata.com earnings history
+(46,483 rows) and month-end closes 2000-2026 for 499 current S&P 500 members (data_manifest 14-15).
+Data quirk: Bigdata daily prices return nothing when a request starts before 2000-01-01.
+Open defect: the daily check still has not pushed a commit to GitHub (runs 12-02 and 12-03); its push
+notification text holds the error. Live Log updates do work.
+
 ## Evidence (implemented and tested)
 | Item | Evidence |
 |---|---|
